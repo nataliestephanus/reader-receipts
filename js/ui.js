@@ -644,7 +644,7 @@
       const tok = ++this.token;
       setTimeout(() => { if (tok === this.token && cur) cur.classList.remove("prev"); }, 900);
       [...$("#progress").children].forEach((p, j) => p.classList.toggle("done", j <= i));
-      $("#story").dataset.ui = this.list[i].ui;
+      $("#story").dataset.ui = this.list[i].ui; $("#story").dataset.theme = this.list[i].theme;
       $("#restart").hidden = i !== this.list.length - 1;
       $("#story").classList.remove("sc");
       $("#prev").disabled = i === 0; $("#next").disabled = i === this.list.length - 1;

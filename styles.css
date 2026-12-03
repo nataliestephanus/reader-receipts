@@ -609,3 +609,8 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 @media (max-width:420px){.story-top .brand.small{font-size:1.1rem}.top-actions{gap:10px}.story-top .link{font-size:.78rem}.yr-chip{font-size:.9rem}}
 #screens.measuring .rv{transform:none!important}
 .tag-row{row-gap:16px}
+/* story header logo: "(er)" takes the page's accent colour, same as on the saved images */
+#story[data-theme="t-violet"] #homelink .er{color:var(--acid)}
+#story[data-theme="t-acid"] #homelink .er{color:var(--violet)}
+#story[data-theme="t-cream"] #homelink .er,#story[data-theme="t-ink"] #homelink .er{color:var(--pink)}
+#story[data-theme="t-pink"] #homelink .er,#story[data-theme="t-tang"] #homelink .er{color:var(--cream);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
