@@ -1,8 +1,8 @@
 # Personality illustrations
 
-Drop one image per personality in this folder, named exactly as below (`.png` or `.webp`, transparent background preferred).
+Drop one image per personality in this folder, named exactly as below (`.webp` or `.png`, transparent background preferred).
 **No title lettering in the art**: the site prints the personality name above the image in its own type.
-If a file is missing, the site falls back to a built-in vector icon.
+If a file is missing, the saved card simply has no illustration.
 
 | Personality | Filename | What it is |
 |---|---|---|

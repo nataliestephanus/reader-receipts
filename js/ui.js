@@ -672,12 +672,9 @@
     await Promise.all(need.map(async ([b, src]) => { imgs[b.key + "|"] = await loadImg(src); }));
     let art = null;
     if (spec.type === "summary") {
-      // 1) an illustration file in assets/personas/<slug>.png|webp, 2) the built-in vector icon, 3) nothing
+      // illustration file in assets/personas/<slug>.webp|png; if there isn't one the card just has no art
       const slug = s.personality.name.replace(/^The /i, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      for (const ext of ["png", "webp"]) { art = await loadImg(`assets/personas/${slug}.${ext}`); if (art) break; }
-      if (!art && window.PERSONA_ART && window.PERSONA_ART[s.personality.name]) {
-        art = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.PERSONA_ART[s.personality.name]); });
-      }
+      for (const ext of ["webp", "png"]) { art = await loadImg(`assets/personas/${slug}.${ext}`); if (art) break; }
     }
     const hasImg = (b) => { const im = b && imgs[b.key + "|"]; return !!(im && im.naturalWidth); };
     const drawCover = (b, x, y, w, rot) => {
