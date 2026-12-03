@@ -595,6 +595,7 @@
     $("#next").addEventListener("click", () => Story.next());
     $("#prev").addEventListener("click", () => Story.prev());
     $("#restart").addEventListener("click", restart);
+    $("#homelink").addEventListener("click", (e) => { e.preventDefault(); restart(); });
     $("#screens").addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("scroll")) e.target.classList.toggle("scrolled", e.target.scrollTop > 30); const st = $("#story"); st.style.setProperty("--topbg", getComputedStyle(e.target).backgroundColor); st.classList.toggle("sc", e.target.scrollTop > 30); }, true);
     $("#savecur").addEventListener("click", (e) => { const sc = Story.list[Story.idx]; if (sc) saveCard(sc.id, e.currentTarget); });
   }
