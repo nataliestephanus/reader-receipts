@@ -775,8 +775,8 @@
     // personality graphic (replaces the cover row on the saved image)
     const picks = art ? [] : coverPicks(s).filter(hasImg), cw = 172, gap = 16, tot = picks.length * cw + (picks.length - 1) * gap, x0 = 72 + (936 - tot) / 2;
     const [colA, colB] = sumView(s, state.view || sumDefault(s));
-    const colH = (rows) => rows.reduce((acc, [l]) => { const words = l.toUpperCase().split(" "); const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); let n = 1, cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { n++; cur = w; } else cur = t; }); return acc + (n > 1 ? 150 : 98); }, 0);
-    if (art) { const need = 20 + Math.max(colH(colA[1]), colH(colB[1])) + 50 + (2 * (210 + 22) + 40) + 90; const as = Math.max(170, Math.min(art.naturalWidth / art.naturalHeight > 1.25 ? 400 : 340, 2200 - y - 80 - need)); const ar = (art.naturalWidth || 1) / (art.naturalHeight || 1), wide = ar > 1.25, bw = wide ? 936 : as, bh = Math.min(as, bw / ar), dw = Math.min(bw, bh * ar), dh = dw / ar; g.save(); g.translate(540, y + 30 + dh / 2); if (!wide) g.rotate(-0.03); g.drawImage(art, -dw / 2, -dh / 2, dw, dh); g.restore(); y += 30 + dh + 50; }
+    const colH = (rows) => rows.reduce((acc, [l]) => { const words = l.toUpperCase().split(" "); const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); let n = 1, cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { n++; cur = w; } else cur = t; }); return acc + (n > 1 ? (art ? 140 : 150) : (art ? 88 : 98)); }, 0);
+    if (art) { const need = 20 + Math.max(colH(colA[1]), colH(colB[1])) + 50 + (2 * (150 + 14) + 40) + 90; const as = Math.max(170, Math.min(art.naturalWidth / art.naturalHeight > 1.25 ? 640 : 520, 2210 - y - 70 - need)); const ar = (art.naturalWidth || 1) / (art.naturalHeight || 1), wide = ar > 1.25, bw = wide ? 936 : as, bh = Math.min(as, bw / ar), dw = Math.min(bw, bh * ar), dh = dw / ar; g.save(); g.translate(540, y + 30 + dh / 2); if (!wide) g.rotate(-0.03); g.drawImage(art, -dw / 2, -dh / 2, dw, dh); g.restore(); y += 30 + dh + 50; }
     else if (picks.length) { picks.forEach((b, i) => drawCover(b, x0 + i * (cw + gap), y + 20 + (i % 2) * 16, cw, (i % 2 ? 1 : -1) * 3)); y += 40 + cw * 1.5 + 110; }
     else y += 170;
     // two columns
@@ -785,15 +785,15 @@
         words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { lines.push(cur); cur = w; } else cur = t; }); lines.push(cur);
         lines.slice(0, 2).forEach((ln, k) => g.fillText(k === 0 ? `${i + 1}  ${ln}` : ln, k === 0 ? x : x + 40, yy + 58 + k * 52));
         if (r) { font(700, 40, "Caveat, cursive", "", false); g.fillStyle = AC; g.textAlign = "right"; g.fillText(r, x + 430, yy + 56); g.textAlign = "left"; }
-        yy += lines.length > 1 ? 150 : 98; }); return yy; };
+        yy += lines.length > 1 ? (art ? 140 : 150) : (art ? 88 : 98); }); return yy; };
     const ya = col(colA[0], colA[1], 72), yg = col(colB[0], colB[1], 580);
     y = Math.max(ya, yg) + (picks.length || art ? 50 : 110);
     // stat tiles (2 x 3)
     const tiles = [["books read", String(s.n)], ["pages", fmt(s.pagesTotal)], ["avg rating", s.ratingAvg ? s.ratingAvg.toFixed(2) + "★" : "—"], ["top genre", s.topGenre ? s.topGenre.name : "—"], ["peak month", `${MONTHS[s.topMonth]} (${s.maxMonth})`], [s.tropes[0] ? "top trope" : "hours read", s.tropes[0] ? s.tropes[0].name : fmt(s.hours)]];
-    const tw = 300, th = 210, tg = 22;
+    const tw = 300, th = art ? 150 : 210, tg = art ? 14 : 22;
     tiles.forEach(([lab, val], i) => { const x = 72 + (i % 3) * (tw + tg), yy = y + Math.floor(i / 3) * (th + tg); const col2 = [HEX.acid, HEX.pink, HEX.cream, HEX.tang, HEX.cream, HEX.acid][i];
       g.fillStyle = HEX.ink; g.fillRect(x + 8, yy + 8, tw, th); g.fillStyle = col2; g.fillRect(x, yy, tw, th); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(x, yy, tw, th);
-      g.fillStyle = HEX.ink; font(900, 80); const sz2 = fitSize(String(val).toUpperCase(), 84, tw - 40); font(900, sz2); g.fillText(String(val).toUpperCase(), x + 20, yy + 110); font(800, 26, "Archivo, sans-serif", "", false); g.fillText(lab.toUpperCase(), x + 20, yy + 170); });
+      g.fillStyle = HEX.ink; font(900, 80); const sz2 = fitSize(String(val).toUpperCase(), art ? 70 : 84, tw - 40); font(900, sz2); g.fillText(String(val).toUpperCase(), x + 20, yy + (art ? 80 : 110)); font(800, 26, "Archivo, sans-serif", "", false); g.fillText(lab.toUpperCase(), x + 20, yy + (art ? 122 : 170)); });
     y += 2 * (th + tg) + (picks.length || art ? 40 : 100);
     // reco line
     if (state.recs && state.recs.length) {
