@@ -777,15 +777,15 @@
     const [colA, colB] = sumView(s, state.view || sumDefault(s));
     const colH = (rows) => rows.reduce((acc, [l]) => { const words = l.toUpperCase().split(" "); const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); let n = 1, cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { n++; cur = w; } else cur = t; }); return acc + (n > 1 ? 150 : 98); }, 0);
     if (art) { const need = 20 + Math.max(colH(colA[1]), colH(colB[1])) + 50 + (2 * (210 + 22) + 40) + 90; const avail = 2210 - y - 70 - need; const ar = (art.naturalWidth || 1) / (art.naturalHeight || 1), wide = ar > 1.25;
-      let dw = wide ? 580 : Math.min(520, Math.max(300, avail)), dh = dw / ar; if (dh > avail) { dh = Math.max(200, avail); dw = dh * ar; } const rowH = Math.max(dh, Math.min(avail, 560)), ay = y + 30 + (rowH - dh) / 2;
-      const tx = 72 + dw + 40, tw2 = 1008 - tx, wrapL = (str, mw) => { const out = []; let cur = ""; str.split(" ").forEach((w) => { const tt = cur ? cur + " " + w : w; if (g.measureText(tt).width > mw && cur) { out.push(cur); cur = w; } else cur = tt; }); out.push(cur); return out; };
+      let dw = wide ? 540 : Math.min(520, Math.max(300, avail)), dh = dw / ar; if (dh > avail) { dh = Math.max(200, avail); dw = dh * ar; } const rowH = Math.max(dh, Math.min(avail, 560)), ay = y + 30 + (rowH - dh) / 2;
+      const tx = 76, tw2 = 1008 - dw - 40 - tx, wrapL = (str, mw) => { const out = []; let cur = ""; str.split(" ").forEach((w) => { const tt = cur ? cur + " " + w : w; if (g.measureText(tt).width > mw && cur) { out.push(cur); cur = w; } else cur = tt; }); out.push(cur); return out; };
       const nm = s.personality.name.toUpperCase(); let nsz = 110, lines = [];
       for (; nsz > 34; nsz -= 2) { font(900, nsz); lines = wrapL(nm, tw2); if (lines.every((l) => g.measureText(l).width <= tw2) && lines.length * nsz * 0.98 <= rowH - 90) break; }
       const tag = s.personality.tag || ""; let tsz = 50, tl = [];
       if (tag) for (; tsz > 28; tsz -= 2) { serif(tsz); tl = wrapL(tag, tw2); if (tl.length <= 2 && tl.every((l) => g.measureText(l).width <= tw2)) break; }
       const blockH = lines.length * nsz * 0.98 + (tag ? 20 + tl.length * tsz * 1.1 : 0), by = y + 30 + (rowH - blockH) / 2;
-      g.save(); if (!wide) { g.translate(72 + dw / 2, ay + dh / 2); g.rotate(-0.03); g.drawImage(art, -dw / 2, -dh / 2, dw, dh); } else g.drawImage(art, 72, ay, dw, dh); g.restore();
-      font(900, nsz); g.fillStyle = AC; lines.forEach((l, k) => g.fillText(l, tx, by + nsz * 0.9 + k * nsz * 0.98));
+      g.save(); if (!wide) { g.translate(1008 - dw / 2, ay + dh / 2); g.rotate(-0.03); g.drawImage(art, -dw / 2, -dh / 2, dw, dh); } else g.drawImage(art, 1008 - dw, ay, dw, dh); g.restore();
+      font(900, nsz); g.fillStyle = AC; lines.forEach((l, k) => g.fillText(l, tx - 4, by + nsz * 0.9 + k * nsz * 0.98));
       if (tag) { serif(tsz); g.fillStyle = FG; tl.forEach((l, k) => g.fillText(l, tx + 4, by + lines.length * nsz * 0.98 + 20 + tsz * 0.95 + k * tsz * 1.1)); }
       y += 30 + rowH + 50; }
     else if (picks.length) { picks.forEach((b, i) => drawCover(b, x0 + i * (cw + gap), y + 20 + (i % 2) * 16, cw, (i % 2 ? 1 : -1) * 3)); y += 40 + cw * 1.5 + 110; }
