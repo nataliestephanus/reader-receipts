@@ -794,9 +794,9 @@
 
   /* ───────── upload flow ───────── */
   const showErr = (msg) => { const e = $("#err"); e.textContent = msg; e.hidden = false; };
-  const LOAD_LINES = ["Counting\nyour books…", "Finding your\nfavorite\ntropes…", "Judging your\ntaste\n(lovingly)…"];
-  const LINE_MS = 5000; // how long each phrase stays up
-  const LOAD_MS = LINE_MS * LOAD_LINES.length;
+  const LOAD_LINES = ["Counting\nyour books…", "Finding your\nfavorite\ntropes…", "Checking your\nTBR pile…", "Judging your\ntaste\n(lovingly)…", "Picking your\n5 for next\nyear…"];
+  const LINE_MS = 5000; // only if loading drags on: swap to the next phrase after this long
+  const LOAD_MS = 1600; // minimum time the loading screen shows, so it never just flashes
 
   function run(text, hashStart, fileDate) {
     $("#err").hidden = true;
@@ -804,7 +804,7 @@
     let li = 0; $("#loadtext").innerHTML = LOAD_LINES[0].replace(/\n/g, "<br>");
     const bar = $("#loadbar"); bar.style.transition = "none"; bar.style.width = "0%";
     void bar.offsetWidth; bar.style.transition = `width ${reduce ? 50 : LOAD_MS}ms cubic-bezier(.3,.1,.2,1)`; bar.style.width = "100%";
-    const timer = setInterval(() => { li = Math.min(li + 1, LOAD_LINES.length - 1); $("#loadtext").innerHTML = LOAD_LINES[li].replace(/\n/g, "<br>"); }, LINE_MS);
+    const timer = setInterval(() => { li = (li + 1) % LOAD_LINES.length; $("#loadtext").innerHTML = LOAD_LINES[li].replace(/\n/g, "<br>"); }, LINE_MS);
     setTimeout(() => {
       try {
         const rows = parseCSV(text);
