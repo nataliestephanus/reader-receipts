@@ -595,7 +595,10 @@
     $("#next").addEventListener("click", () => Story.next());
     $("#prev").addEventListener("click", () => Story.prev());
     $("#restart").addEventListener("click", restart);
-    $("#homelink").addEventListener("click", (e) => { e.preventDefault(); restart(); });
+    const leave = $("#leave");
+    $("#homelink").addEventListener("click", (e) => { e.preventDefault(); if (leave.showModal) leave.showModal(); else if (confirm("Leave this story and go back to the homepage?")) restart(); });
+    leave.addEventListener("close", () => { if (leave.returnValue === "go") restart(); leave.returnValue = ""; });
+    leave.addEventListener("click", (e) => { if (e.target === leave) leave.close("stay"); });
     $("#screens").addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("scroll")) e.target.classList.toggle("scrolled", e.target.scrollTop > 30); const st = $("#story"); st.style.setProperty("--topbg", getComputedStyle(e.target).backgroundColor); st.classList.toggle("sc", e.target.scrollTop > 30); }, true);
     $("#savecur").addEventListener("click", (e) => { const sc = Story.list[Story.idx]; if (sc) saveCard(sc.id, e.currentTarget); });
   }

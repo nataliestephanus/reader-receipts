@@ -578,3 +578,15 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
   .start-copy .lede{font-size:1rem;padding:6px 10px}
 }
 #homelink{text-decoration:none;color:inherit;cursor:pointer}
+
+/* leave-story confirmation */
+.leave{border:3px solid var(--ink);background:var(--cream);color:var(--ink);padding:22px 22px 18px;max-width:min(92vw,400px);box-shadow:8px 8px 0 var(--pink);font-family:Archivo,sans-serif}
+.leave::backdrop{background:rgba(18,16,20,.55)}
+.leave h2{margin:0 0 8px;font:900 1.7rem/1 Archivo;font-stretch:62%;text-transform:uppercase}
+.leave p{margin:0 0 18px;line-height:1.4;font-size:1rem}
+.leave-btns{display:flex;gap:10px;flex-wrap:wrap}
+.leave-btns button{flex:1;min-width:140px;font:900 .95rem Archivo;letter-spacing:.06em;text-transform:uppercase;padding:13px 14px;border:3px solid var(--ink);cursor:pointer}
+.btn-stay{background:var(--acid);color:var(--ink)}
+.btn-go{background:var(--cream);color:var(--ink)}
+.leave-btns button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.leave{margin:auto;inset:0;position:fixed;height:fit-content;width:min(92vw,400px)}
