@@ -551,3 +551,9 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 @keyframes shareup{50%{transform:translateY(-4px)}}
 .sum-actions .share-big i{animation-name:shareup}
 @media (prefers-reduced-motion:reduce){.sum-actions .share-big i{animation:none}}
+
+/* clickable progress segments: bigger tap target */
+.progress i{cursor:pointer;overflow:visible;background-clip:padding-box}
+.progress i::before{content:"";position:absolute;left:-2px;right:-2px;top:-12px;bottom:-12px}
+.progress i::after{inset:-2px}
+.progress i:hover{border-color:var(--pink)}

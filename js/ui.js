@@ -516,7 +516,7 @@
       const host = $("#screens");
       host.innerHTML = list.map((sc) => `<section class="screen ${sc.theme} s-${sc.id} ${sc.scroll ? "scroll" : ""}" data-ui="${sc.ui}" aria-label="${sc.id}">${sc.html}</section>`).join("");
       this.els = [...host.children];
-      $("#progress").innerHTML = list.map(() => "<i></i>").join("");
+      $("#progress").innerHTML = list.map((sc, k) => `<i role="button" tabindex="0" data-i="${k}" aria-label="Go to page ${k + 1}"></i>`).join("");
       this.idx = -1;
     },
     go(i) {
@@ -590,6 +590,8 @@
       if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key) && !(e.target.closest && e.target.closest("button"))) { e.preventDefault(); Story.next(); }
       else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); Story.prev(); }
     });
+    $("#progress").addEventListener("click", (e) => { const b = e.target.closest("i[data-i]"); if (b) Story.go(+b.dataset.i); });
+    $("#progress").addEventListener("keydown", (e) => { const b = e.target.closest("i[data-i]"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); Story.go(+b.dataset.i); } });
     $("#next").addEventListener("click", () => Story.next());
     $("#prev").addEventListener("click", () => Story.prev());
     $("#restart").addEventListener("click", restart);
