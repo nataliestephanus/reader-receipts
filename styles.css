@@ -577,7 +577,7 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 @media (min-width:960px) and (max-height:760px){
   .start-copy .lede{font-size:1rem;padding:6px 10px}
 }
-#homelink{text-decoration:none;color:inherit;cursor:pointer}
+#homelink{text-decoration:none;color:var(--ui);cursor:pointer}
 
 /* leave-story confirmation */
 .leave{border:3px solid var(--ink);background:var(--cream);color:var(--ink);padding:22px 22px 18px;max-width:min(92vw,400px);box-shadow:8px 8px 0 var(--pink);font-family:Archivo,sans-serif}
@@ -590,3 +590,22 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 .btn-go{background:var(--cream);color:var(--ink)}
 .leave-btns button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
 .leave{margin:auto;inset:0;position:fixed;height:fit-content;width:min(92vw,400px)}
+
+/* layout audit fixes (Dec 2026) */
+/* tropes: a labelled list, clearly separate from the headline above it */
+.s-tropes .trope-block{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.8vh,16px);width:100%;margin-top:clamp(4px,1.5vh,18px)}
+.s-tropes .trope-label{font-size:.78rem}
+.s-tropes .tropes{width:100%;border-top:3px solid var(--ink);padding-top:4px}
+.trope .tn{flex:none;align-self:center;font-style:normal;font-family:"Space Mono",monospace;font-weight:700;font-stretch:100%;font-size:clamp(.8rem,1.6vh,1rem);width:2.2em;opacity:.65}
+/* rating: the "x of y rated" sticker hugs its text instead of stretching across the column */
+.s-rating .col > .sticker{align-self:flex-start}
+/* rating bars: a tiny bar still has room for its number */
+.hb .fill:not(:empty){min-width:2.4em}
+/* crowd: breathing room between the big numbers and the verdict */
+.s-crowd .vs + .verdict{margin-top:14px}
+/* top bar: brand and links never wrap onto two lines */
+.story-top{gap:12px}
+.brand-wrap,.top-actions,.story-top .link{white-space:nowrap;flex:none}
+@media (max-width:420px){.story-top .brand.small{font-size:1.1rem}.top-actions{gap:10px}.story-top .link{font-size:.78rem}.yr-chip{font-size:.9rem}}
+#screens.measuring .rv{transform:none!important}
+.tag-row{row-gap:16px}
