@@ -355,13 +355,122 @@
       </div>`);
   }
 
+  // One headline per trope. {Word|accent2} is the pink part. The saved card swaps you/your for I/my.
+  const TROPE_HEADS = {
+  "enemies to lovers": "{Hate|accent2} is just love with better banter.",
+  "rivals to lovers": "{Competition|accent2} is how you flirt.",
+  "academic rivals": "{Study|accent2} buddies who hate each other. Obviously.",
+  "age gap": "{Age|accent2} is just a number. A plot point, even.",
+  "amnesia": "{Who|accent2} are they? Nobody knows, including them.",
+  "animal companion": "{The|accent2} sidekick has fur and better instincts.",
+  "arranged marriage": "{Married|accent2} first, feelings later.",
+  "billionaire": "{Money|accent2} can't buy love, but it speeds up the plot.",
+  "brother's best friend": "{Off-limits|accent2} and sitting at the family dinner.",
+  "captive romance": "{Locked|accent2} up and somehow catching feelings.",
+  "chosen one": "{Destiny|accent2} keeps choosing the dramatic ones.",
+  "class divide": "{Wrong|accent2} side of the tracks, right side of the heart.",
+  "cold case": "{Old|accent2} crimes, fresh obsession.",
+  "coming of age": "{Growing|accent2} up, one chapter at a time.",
+  "conspiracy": "{Trust|accent2} no one. Read everything.",
+  "dark academia": "{Candlelit|accent2} libraries and questionable ethics.",
+  "dark bargain": "{Read|accent2} the fine print. The characters never do.",
+  "dark humor": "{Laughing|accent2} at things you probably shouldn't.",
+  "death games": "{Rigged|accent2} games, real stakes, zero sleep.",
+  "doppelganger": "{Two|accent2} of everyone. Trust neither.",
+  "dragons": "{Dragons|accent2}? Yes. Always yes.",
+  "dual timeline": "{Two|accent2} timelines, one very patient reader.",
+  "dystopia": "{Bleak|accent2} futures are your comfort zone.",
+  "fae courts": "{Pretty|accent2} immortals who lie. Your favorite kind.",
+  "fake dating": "{Pretending|accent2} to date. Definitely not catching feelings.",
+  "family secrets": "{Every|accent2} family has one. You read the whole file.",
+  "fated mates": "{Fate|accent2} did the matchmaking. You did the reading.",
+  "first contact": "{Hello|accent2}, aliens. You were ready.",
+  "forbidden love": "{Off-limits|accent2} is your favorite aisle.",
+  "forced proximity": "{One|accent2} cabin, one room, zero exits.",
+  "found family": "{Blood|accent2} is overrated. You collect people.",
+  "friends to lovers": "{Best|accent2} friends who should have kissed sooner.",
+  "gaslighting": "{Reality|accent2} is negotiable in your books.",
+  "gods and monsters": "{Gods|accent2} are messy. Monsters are hot.",
+  "grief": "{Crying|accent2} in chapter 30, right on schedule.",
+  "grumpy / sunshine": "{One|accent2} grump, one sunbeam, zero chance.",
+  "heist": "{Plans|accent2} within plans within plans.",
+  "holiday romance": "{Snowed|accent2} in and falling in love. Classic.",
+  "immortality": "{Forever|accent2} is a long time to be this dramatic.",
+  "isolation": "{Nobody|accent2} around for miles. Perfect.",
+  "locked room": "{Nobody|accent2} leaves. Somebody did it.",
+  "love triangle": "{Team|accent2} one, team two, tormented by both.",
+  "mafia": "{The|accent2} family business is crime. And feelings.",
+  "magic school": "{Acceptance|accent2} letter never came. You read the syllabus anyway.",
+  "mistaken identity": "{Wrong|accent2} person, right chemistry.",
+  "morally grey love interest": "{Morals|accent2} aren't black and white. Neither are your love interests.",
+  "myth retelling": "{Ancient|accent2} gods, finally getting some character development.",
+  "obsessive hero": "{Red|accent2} flags, but make them romantic.",
+  "opposites attract": "{Nothing|accent2} in common. Obviously soulmates.",
+  "political intrigue": "{Everyone|accent2} is plotting. You have the chart.",
+  "portal fantasy": "{The|accent2} wardrobe door was open. You went in.",
+  "prison break": "{Locked|accent2} up and planning an exit.",
+  "prophecy": "{Someone|accent2} wrote it down centuries ago. Rude.",
+  "quest": "{Long|accent2} walk, small ring, big feelings.",
+  "race against time": "{Ticking|accent2} clock. You read faster.",
+  "rebellion": "{Overthrow|accent2} the government, then get coffee.",
+  "redemption arc": "{Villains|accent2} deserve second chances. Probably.",
+  "reluctant hero": "{Didn't|accent2} sign up. Saves everyone anyway.",
+  "retelling": "{Same|accent2} story, better outfits.",
+  "revenge": "{Best|accent2} served cold, ideally by chapter 40.",
+  "reverse harem": "{Why|accent2} choose when you can have them all?",
+  "rockstar": "{Tour|accent2} bus, guitar, emotional damage.",
+  "satire": "{Laughing|accent2} while taking notes.",
+  "second chance": "{Same|accent2} two people, better timing.",
+  "secret identity": "{Nobody|accent2} is who they say they are.",
+  "sentient AI": "{The|accent2} machines have feelings now. Awkward.",
+  "sentient ai": "{The|accent2} machines have feelings now. Awkward.",
+  "serial killer": "{Concerning|accent2} reading habits. Excellent taste.",
+  "shifters": "{Half|accent2} human, fully swoon-worthy.",
+  "single dad": "{Dad|accent2} jokes, school pickup, instant swoon.",
+  "sisters": "{Sisters|accent2} fight. Sisters ride or die.",
+  "slow burn": "{Patience|accent2} is a virtue. Pining is a hobby.",
+  "small town": "{Everyone|accent2} knows everyone. Everyone knows the plot.",
+  "space crew": "{Found|accent2} family, but in zero gravity.",
+  "sports romance": "{Game|accent2} on. Feelings on the bench.",
+  "stalker": "{Concerning|accent2}, yet you kept reading.",
+  "survival": "{Last|accent2} one standing. You finish in one sitting.",
+  "time travel": "{Wrong|accent2} century, right chapter.",
+  "touch her and die": "{Touch|accent2} her and he ends you. Romantic.",
+  "trauma healing": "{Healing|accent2}, one chapter at a time.",
+  "twist ending": "{Plot|accent2} twist: you didn't see it coming. Again.",
+  "unlikely allies": "{Enemies|accent2} for 200 pages, teammates now.",
+  "unreliable narrator": "{Trust|accent2} issues, supplied by the author.",
+  "vampires": "{Fangs|accent2}, brooding, centuries of baggage.",
+  "villain romance": "{Falling|accent2} for the bad guy. Again.",
+  "war": "{War|accent2} is hell. You're still reading.",
+  "whodunit": "{Everyone|accent2} is a suspect. You think it's the butler.",
+  "workplace romance": "{HR|accent2} would like a word.",
+  "only one bed": "{There|accent2} was only one bed. Allegedly.",
+  "soulmates": "{Destined|accent2} to meet. Doomed to wait 300 pages.",
+  "marriage of convenience": "{Married|accent2} on paper, catching feelings by chapter 9.",
+  "hockey": "{Penalty|accent2} box, big feelings.",
+  "bodyguard": "{Takes|accent2} a bullet. Catches feelings.",
+  "royalty": "{Crowns|accent2}, drama, and awkward banquets.",
+  "he falls first": "{He|accent2} falls first, and harder.",
+  "road trip": "{Long|accent2} drive, short fuse, close quarters.",
+  "witches": "{Cauldrons|accent2}, candles, and great hair.",
+  "reincarnation": "{Same|accent2} souls, new century, same mess.",
+  "time loop": "{Same|accent2} day, new feelings.",
+  "post-apocalypse": "{The|accent2} world ended. Reading continues.",
+  "cozy vibes": "{Soft|accent2} blankets, low stakes, high comfort.",
+  "haunted house": "{It's|accent2} the house. It's always the house.",
+  "assassin": "{Professionally|accent2} dangerous. Privately a softie."
+};
+  const trHead = (name) => TROPE_HEADS[name] || `{${name}|accent2} runs your life.`;
+  const trCard = (name) => (TROPE_HEADS[name] ? TROPE_HEADS[name].replace(/\{([^|}]*)\|[^}]*\}/g, "$1").replace(/\byou're\b/gi, (m) => (m[0] === "Y" ? "I'm" : "I'm")).replace(/\byou've\b/gi, "I've").replace(/\byour\b/gi, (m) => (m[0] === "Y" ? "My" : "my")).replace(/\b(for|to|with|at|on|of|from|by|than) you\b/gi, "$1 me").replace(/\byou\b/gi, (m) => (m[0] === "Y" ? "I" : "I")) : `${name} runs my life.`).toUpperCase();
+
   function sTropes(s) {
     const top = s.tropes.slice(0, 5), max = top[0].count;
     const rows = top.map((t, i) => `<div class="trope rv" style="--d:${i + 1};--s:${(t.count / max) * 5 + 1}"><span>${esc(t.name)}</span><i>×${t.count}</i></div>`).join("");
     return S("tropes", "t-cream", "light", `
       <div class="inner">
         <span class="kicker rv" style="--d:0">11 · the recurring plot</span>
-        <h2 class="big">${kin(`{${top[0].name}|accent2} runs your life.`)}</h2>
+        <h2 class="big">${kin(trHead(top[0].name))}</h2>
         <div class="tropes grow" style="align-content:center">${rows}</div>
         <p class="note rv" style="--d:7">Tropes are vibes, not science. These are our best read from authors, series and your own shelves, and ${s.tropeBooks} of your ${s.n} books had something to go on.</p>
       </div>`);
@@ -638,7 +747,7 @@
       author: { kicker: "My person", big: s.topAuthor.count > 1 ? "×" + s.topAuthor.count : "", head: s.topAuthor.name.toUpperCase(), line: authorQuip(s.topAuthor), covers: top(s.topAuthor.books, 4) },
       series: s.topSeries ? { kicker: "Series brain", big: s.seriesShare + "%", head: s.topSeries.name.toUpperCase(), line: `of my year was series. ${s.topSeries.count} books of ${s.topSeries.name}.`, covers: top(s.topSeries.books, 4) } : null,
       genre: { kicker: "My lanes", big: s.topGenre ? s.topGenre.share + "%" : "", head: s.topGenre ? s.topGenre.name.toUpperCase() : "", list: top(s.genres).map((g) => [g.name, g.share + "%"]), covers: [] },
-      tropes: { kicker: "The recurring plot", head: s.tropes[0] ? `${s.tropes[0].name.toUpperCase()} RUNS MY LIFE.` : "", list: top(s.tropes).map((t) => [t.name, "×" + t.count]), line: "Tropes are vibes, not science.", covers: [] },
+      tropes: { kicker: "The recurring plot", head: s.tropes[0] ? trCard(s.tropes[0].name) : "", fitLines: 4, list: top(s.tropes).map((t) => [t.name, "×" + t.count]), line: "Tropes are vibes, not science.", covers: [] },
       age: { kicker: "Time travel", big: "", head: s.oldest && s.newest ? `FROM ${s.oldest.pubYear} TO ${s.newest.pubYear}.` : "", line: s.oldest ? `${shortTitle(s.oldest)} is ${s.year - s.oldest.pubYear} years old.` : "", covers: [s.oldest, s.newest].filter(Boolean) },
       persona: { kicker: "My reading personality is", head: s.personality.name.toUpperCase(), line: s.personality.line, tiles: [["pages", fmt(s.pagesTotal)], [s.ratingAvg ? "avg rating" : "books", s.ratingAvg ? s.ratingAvg.toFixed(1) + "★" : String(n)]], covers: top(s.fives.length ? s.fives : s.read, 4) },
       recs: { kicker: `Five for ${s.year + 1}`, head: "MY NEXT READS", list: state.recs.map((r) => [r.c.title, r.c.author]), listSmall: true, covers: [] },
@@ -714,8 +823,9 @@
     // headline
     if (spec.head) {
       const maxH = spec.big ? 150 : 210; font(900, 100); const words = spec.head.split(" ");
-      const lines = []; let cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; font(900, maxH); if (g.measureText(t).width > 936 && cur) { lines.push(cur); cur = w; } else cur = t; }); lines.push(cur);
-      let sz = maxH; lines.forEach((l) => { sz = Math.min(sz, fitSize(l, maxH, 936)); });
+      const wrapAt = (sz0) => { const out = []; let cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; font(900, sz0); if (g.measureText(t).width > 936 && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; };
+      let hs = maxH, lines = wrapAt(hs); if (spec.fitLines) { while (lines.length > spec.fitLines && hs > 70) { hs -= 4; lines = wrapAt(hs); } }
+      let sz = hs; lines.forEach((l) => { sz = Math.min(sz, fitSize(l, hs, 936)); });
       font(900, sz); g.fillStyle = FG; y += sz * 0.08; lines.forEach((l) => { y += sz * 0.9; g.fillText(l, 72, y); y += sz * 0.04; });
     }
     y += 40;
