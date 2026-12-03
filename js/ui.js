@@ -582,7 +582,7 @@
       if (chip) { state.view = chip.dataset.view; host.querySelectorAll(".sum-chip").forEach((c) => c.classList.toggle("on", c === chip)); host.querySelector(".sum-cols").innerHTML = sumColsHtml(state.s, state.view); return; }
       const card = e.target.closest("[data-card]");
       if (card) saveCard(card.dataset.card, card, card.dataset.mode);
-      if (e.target.closest("[data-act=restart]")) restart();
+      if (e.target.closest("[data-act=restart]")) askLeave();
       if (e.target.closest("[data-act=next]")) Story.next();
     });
     document.addEventListener("keydown", (e) => {
@@ -594,9 +594,9 @@
     $("#progress").addEventListener("keydown", (e) => { const b = e.target.closest("i[data-i]"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); Story.go(+b.dataset.i); } });
     $("#next").addEventListener("click", () => Story.next());
     $("#prev").addEventListener("click", () => Story.prev());
-    $("#restart").addEventListener("click", restart);
+    $("#restart").addEventListener("click", askLeave);
     const leave = $("#leave");
-    $("#homelink").addEventListener("click", (e) => { e.preventDefault(); if (leave.showModal) leave.showModal(); else if (confirm("Leave this story and go back to the homepage?")) restart(); });
+    $("#homelink").addEventListener("click", (e) => { e.preventDefault(); askLeave(); });
     leave.addEventListener("close", () => { if (leave.returnValue === "go") restart(); leave.returnValue = ""; });
     leave.addEventListener("click", (e) => { if (e.target === leave) leave.close("stay"); });
     $("#screens").addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("scroll")) e.target.classList.toggle("scrolled", e.target.scrollTop > 30); const st = $("#story"); st.style.setProperty("--topbg", getComputedStyle(e.target).backgroundColor); st.classList.toggle("sc", e.target.scrollTop > 30); }, true);
@@ -835,6 +835,11 @@
     hydrateCovers(); fitScreens();
     Story.go(Math.min(startIdx, Story.list.length - 1));
   }
+  function askLeave() {
+    const d = $("#leave");
+    if (d && d.showModal) d.showModal(); else if (confirm("Leave this story and go back to the homepage?")) restart();
+  }
+
   function restart() {
     $("#story").hidden = true; $("#start").hidden = false; document.body.classList.remove("in-story");
     $("#screens").innerHTML = ""; $("#file").value = ""; state.s = null; window.scrollTo(0, 0);
