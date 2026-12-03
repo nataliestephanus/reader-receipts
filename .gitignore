@@ -2,3 +2,10 @@
 __pycache__/
 *.pyc
 nohup.out
+
+# Unfinished work, not part of the live site
+art/
+mockups/
+*-mockup.html
+*-mockups.html
+js/personality-banners.js
