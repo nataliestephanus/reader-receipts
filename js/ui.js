@@ -790,6 +790,13 @@
       y += 30 + rowH + 50; }
     else if (picks.length) { picks.forEach((b, i) => drawCover(b, x0 + i * (cw + gap), y + 20 + (i % 2) * 16, cw, (i % 2 ? 1 : -1) * 3)); y += 40 + cw * 1.5 + 110; }
     else y += 170;
+    // stat tiles (2 x 3)
+    const tiles = [["books read", String(s.n)], ["pages", fmt(s.pagesTotal)], ["avg rating", s.ratingAvg ? s.ratingAvg.toFixed(2) + "★" : "—"], ["top genre", s.topGenre ? s.topGenre.name : "—"], ["peak month", `${MONTHS[s.topMonth]} (${s.maxMonth})`], [s.tropes[0] ? "top trope" : "hours read", s.tropes[0] ? s.tropes[0].name : fmt(s.hours)]];
+    const tw = 300, th = 210, tg = 22;
+    tiles.forEach(([lab, val], i) => { const x = 72 + (i % 3) * (tw + tg), yy = y + Math.floor(i / 3) * (th + tg); const col2 = [HEX.acid, HEX.pink, HEX.cream, HEX.tang, HEX.cream, HEX.acid][i];
+      g.fillStyle = HEX.ink; g.fillRect(x + 8, yy + 8, tw, th); g.fillStyle = col2; g.fillRect(x, yy, tw, th); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(x, yy, tw, th);
+      g.fillStyle = HEX.ink; font(900, 80); const sz2 = fitSize(String(val).toUpperCase(), 84, tw - 40); font(900, sz2); g.fillText(String(val).toUpperCase(), x + 20, yy + 110); font(800, 26, "Archivo, sans-serif", "", false); g.fillText(lab.toUpperCase(), x + 20, yy + 170); });
+    y += 2 * (th + tg) + (picks.length || art ? 50 : 100) + 20;
     // two columns
     const col = (title, rows, x) => { g.fillStyle = AC; font(800, 30, "Archivo, sans-serif", "", false); g.fillText(title.toUpperCase(), x, y); let yy = y + 20;
       rows.forEach(([l, r], i) => { const words = l.toUpperCase().split(" "), lines = []; let cur = ""; const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); g.fillStyle = FG;
@@ -798,14 +805,7 @@
         if (r) { font(700, 40, "Caveat, cursive", "", false); g.fillStyle = AC; g.textAlign = "right"; g.fillText(r, x + 430, yy + 56); g.textAlign = "left"; }
         yy += lines.length > 1 ? 150 : 98; }); return yy; };
     const ya = col(colA[0], colA[1], 72), yg = col(colB[0], colB[1], 580);
-    y = Math.max(ya, yg) + (picks.length || art ? 50 : 110);
-    // stat tiles (2 x 3)
-    const tiles = [["books read", String(s.n)], ["pages", fmt(s.pagesTotal)], ["avg rating", s.ratingAvg ? s.ratingAvg.toFixed(2) + "★" : "—"], ["top genre", s.topGenre ? s.topGenre.name : "—"], ["peak month", `${MONTHS[s.topMonth]} (${s.maxMonth})`], [s.tropes[0] ? "top trope" : "hours read", s.tropes[0] ? s.tropes[0].name : fmt(s.hours)]];
-    const tw = 300, th = 210, tg = 22;
-    tiles.forEach(([lab, val], i) => { const x = 72 + (i % 3) * (tw + tg), yy = y + Math.floor(i / 3) * (th + tg); const col2 = [HEX.acid, HEX.pink, HEX.cream, HEX.tang, HEX.cream, HEX.acid][i];
-      g.fillStyle = HEX.ink; g.fillRect(x + 8, yy + 8, tw, th); g.fillStyle = col2; g.fillRect(x, yy, tw, th); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(x, yy, tw, th);
-      g.fillStyle = HEX.ink; font(900, 80); const sz2 = fitSize(String(val).toUpperCase(), 84, tw - 40); font(900, sz2); g.fillText(String(val).toUpperCase(), x + 20, yy + 110); font(800, 26, "Archivo, sans-serif", "", false); g.fillText(lab.toUpperCase(), x + 20, yy + 170); });
-    y += 2 * (th + tg) + (picks.length || art ? 40 : 100);
+    y = Math.max(ya, yg) + (picks.length || art ? 30 : 90);
     // reco line
     if (state.recs && state.recs.length) {
       g.fillStyle = AC; font(800, 30, "Archivo, sans-serif", "", false); g.fillText(`UP NEXT FOR ${s.year + 1}`, 72, y + 20);
