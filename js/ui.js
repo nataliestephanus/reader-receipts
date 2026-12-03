@@ -1,4 +1,4 @@
-/* Read Receipts UI: upload flow, story screens, page-turn controller, share cards. */
+/* Reader Receipts UI: upload flow, story screens, page-turn controller, share cards. */
 (function () {
   "use strict";
   const { familyOf, MONTHS, norm, parseCSV, buildBooks, pickYear, compute, recommend } = window.Dog;
@@ -656,7 +656,7 @@
     const th = THEMES[THEME_OF[id]], BG = HEX[th.bg], FG = HEX[th.fg], AC = HEX[th.ac], DOT = HEX[th.dot];
     const c = document.createElement("canvas"); c.width = OUT_W; c.height = OUT_H;
     const g = c.getContext("2d"); g.scale(OUT_W / CW, OUT_W / CW);
-    try { await Promise.all(["900 100px Archivo", "italic 400 60px 'Instrument Serif'", "700 40px Caveat", "800 30px Archivo"].map((f) => document.fonts.load(f))); } catch (e) { /* system fonts */ }
+    try { await Promise.all(["900 100px Archivo", "italic 400 60px 'Instrument Serif'", "700 40px Caveat", "800 30px Archivo", "900 60px Fraunces", "italic 900 60px Fraunces"].map((f) => document.fonts.load(f))); } catch (e) { /* system fonts */ }
     const font = (w, px, fam = "Archivo, 'Arial Black', Impact, sans-serif", st = "", cond = true) => { g.font = `${st} ${w} ${px}px ${fam}`; try { g.fontStretch = cond ? "ultra-condensed" : "normal"; } catch (e) { /* unsupported */ } };
     const serif = (px) => font(400, px, "'Instrument Serif', Georgia, serif", "italic", false);
     const fitSize = (text, max, w, wt = 900) => { font(wt, 100); const m = g.measureText(text).width || 1; return Math.min(max, Math.floor(100 * w / m)); };
@@ -686,8 +686,10 @@
     for (let y = 0; y < 600; y += 36) for (let x = CW - 600; x < CW; x += 36) { const d = Math.hypot(x - CW, y) / 600; if (d < 1) { g.beginPath(); g.arc(x, y, 12 * (1 - d), 0, 7); g.fill(); } }
     g.globalAlpha = 1;
     // header: brand + year chip
-    g.fillStyle = FG; font(900, 64); g.fillText("READ RECEIPTS", 72, 130);
-    const bw = g.measureText("READ RECEIPTS").width;
+    const wm = (w, st, t) => { g.font = `${st} 900 ${w}px Fraunces, Georgia, serif`; return t; };
+    let wx = 72; const wy = 130, wsz = 76;
+    [["normal", "read", FG], ["italic", "(er)", HEX.pink], ["normal", " receipts", FG]].forEach(([st, t, col]) => { wm(wsz, st, t); g.fillStyle = col; g.fillText(t, wx, wy); wx += g.measureText(t).width - (t === "read" ? 0 : 0); });
+    const bw = wx - 72;
     g.save(); g.translate(72 + bw + 30, 76); g.rotate(-0.07); g.fillStyle = HEX.ink; g.fillRect(6, 6, 150, 70); g.fillStyle = HEX.acid; g.fillRect(0, 0, 150, 70); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(0, 0, 150, 70);
     g.fillStyle = HEX.ink; font(900, 56); g.textAlign = "center"; g.fillText(String(s.year), 75, 56); g.textAlign = "left"; g.restore();
 
@@ -781,13 +783,13 @@
       try { blob = await new Promise((r) => canvas.toBlob(r, "image/png")); if (!blob) throw new Error("tainted"); }
       catch (e) { canvas = await drawCard(id, false); blob = await new Promise((r) => canvas.toBlob(r, "image/png")); }
       const file = new File([blob], `read-receipts-${state.s.year}-${id}.png`, { type: "image/png" });
-      if (mode !== "download" && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "My Read Receipts" }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      if (mode !== "download" && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "My Reader Receipts" }); return; } catch (e) { if (e.name === "AbortError") return; } }
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     } finally { btn.textContent = label; btn.disabled = false; }
   }
 
   // Phones: upload first, instructions tucked into a closed drawer.
-  { const hw = document.getElementById("howto"); if (hw && matchMedia("(max-width: 959px)").matches) hw.open = false; }
+  { const hw = document.getElementById("howto"); if (hw) hw.open = true; }
 
   /* ───────── upload flow ───────── */
   const showErr = (msg) => { const e = $("#err"); e.textContent = msg; e.hidden = false; };

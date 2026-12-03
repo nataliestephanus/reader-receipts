@@ -1,6 +1,6 @@
-# Read Receipts
+# Read(er) Receipts
 
-A Goodreads "wrapped": upload your library export, get your reading year as a tap-through story, ending with five picks for next year. Named Read Receipts because "Wrapped" is Spotify's brand.
+A Goodreads "wrapped": upload your library export, get your reading year as a tap-through story, ending with five picks for next year. Named Read(er) Receipts because "Wrapped" is Spotify's brand.
 
 Static site, no build step, no backend. The CSV is parsed in the browser and never uploaded.
 

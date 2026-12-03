@@ -1,4 +1,4 @@
-/* Read Receipts engine: parse a Goodreads export, compute the year's stats, pick a personality, recommend books.
+/* Reader Receipts engine: parse a Goodreads export, compute the year's stats, pick a personality, recommend books.
    Everything runs in the browser. Nothing is uploaded. */
 (function () {
   "use strict";

@@ -1,4 +1,4 @@
-/* READ RECEIPTS — maximalist zine meets neo-brutalism. Palette: hot pink, acid green, electric violet, tangerine, paper cream, ink. */
+/* READER RECEIPTS — maximalist zine meets neo-brutalism. Palette: hot pink, acid green, electric violet, tangerine, paper cream, ink. */
 :root {
   --pink: #FF2E93; --acid: #C6FF00; --violet: #6A2BFF; --tang: #FF7A1A; --cream: #F6EEDC; --ink: #121014;
   --sans: "Archivo", "Arial Black", Impact, system-ui, sans-serif;
@@ -557,3 +557,14 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 .progress i::before{content:"";position:absolute;left:-2px;right:-2px;top:-12px;bottom:-12px}
 .progress i::after{inset:-2px}
 .progress i:hover{border-color:var(--pink)}
+
+/* start page: easier-to-read intro text */
+.start-copy .lede{font-family:Archivo,sans-serif;font-style:normal;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.4;font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:38ch;color:var(--ink);background:var(--cream);padding:10px 12px;margin-left:-12px;box-shadow:0 0 0 6px var(--cream)}
+@media (max-width:959px){.start-copy .lede{font-size:1.05rem;line-height:1.45;max-width:none;margin-left:0;padding:12px 14px}}
+
+/* wordmark: read(er) receipts, Fraunces black, lowercase */
+.brand{font-family:Fraunces,Georgia,serif;font-stretch:100%;font-weight:900;font-variation-settings:"opsz" 144,"SOFT" 100;text-transform:lowercase;letter-spacing:-.02em;font-size:1.9rem;line-height:1}
+.brand.small{font-size:1.3rem}
+.brand .er{font-style:italic;color:var(--pink)}
+.brand .er b{font:inherit;margin-right:-.07em}
+.brand.small .er{color:inherit}

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Read Receipts · your reading year, judged lovingly</title>
+<title>Read(er) Receipts · your reading year, judged lovingly</title>
 <meta name="description" content="Upload your Goodreads export and get your reading year as a story: books, pages, tropes, a reading personality, and five picks for next year. Everything stays in your browser.">
 <meta name="theme-color" content="#6A2BFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,900&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
 <!-- PAGE ONE: how to get your file + upload -->
 <div id="start" class="start t-cream">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Read Receipts">READ <span>RECEIPTS</span></a>
+    <a class="brand" href="#" aria-label="Read(er) Receipts">read<i class="er"><b>(</b>er)</i> <span>receipts</span></a>
     <span class="sticker" style="--r:2deg">Not affiliated with Goodreads</span>
   </header>
 
@@ -40,7 +40,7 @@
       </div>
 
       <details class="howto" id="howto" open>
-      <summary>How to get your file <span>· 4 steps</span></summary>
+      <summary>How to get your file <span>· 5 steps</span></summary>
       <ol class="steps" aria-label="How to download your Goodreads data">
         <li style="--sc:var(--pink)"><b>1</b><div><h2>Open Goodreads on a computer.</h2><p>Log in at goodreads.com in a browser. The export lives on the website, not in the app. A phone browser works too, it's just fiddly.</p></div></li>
         <li style="--sc:var(--acid)"><b>2</b><div><h2>Go to <mark class="hl">My Books</mark>.</h2><p>Top menu, then <i>My Books</i>. On the left, under <i>Tools</i>, click <i>Import and export</i>. Or skip the hunting and <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener noreferrer">go straight to the page</a>.</p></div></li>
@@ -72,7 +72,7 @@
 <div id="story" class="story" hidden data-ui="dark">
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="story-top">
-    <span class="brand-wrap"><span class="brand small">READ <span>RECEIPTS</span></span><span id="yearchip" class="yr-chip" aria-label="Reading year"></span></span>
+    <span class="brand-wrap"><span class="brand small">read<i class="er"><b>(</b>er)</i> <span>receipts</span></span><span id="yearchip" class="yr-chip" aria-label="Reading year"></span></span>
     <span class="top-actions"><button id="savecur" class="link" type="button">save image</button><button id="restart" class="link" type="button">start over</button></span>
   </div>
   <div id="screens" class="screens"></div>
