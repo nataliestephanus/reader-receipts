@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Read Receipts · your reading year, judged lovingly</title>
+<meta name="description" content="Upload your Goodreads export and get your reading year as a story: books, pages, tropes, a reading personality, and five picks for next year. Everything stays in your browser.">
+<meta name="theme-color" content="#6A2BFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- photocopy distortion, used sparingly on a few headlines -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="xerox" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- PAGE ONE: how to get your file + upload -->
+<div id="start" class="start t-cream">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Read Receipts">READ <span>RECEIPTS</span></a>
+    <span class="sticker" style="--r:2deg">Not affiliated with Goodreads</span>
+  </header>
+
+  <main class="start-grid">
+    <section class="start-copy">
+      <p class="kicker">Your reading year, as a story</p>
+      <h1 class="huge xerox">Your year <br>in books,<br><em class="serif pinkword">judged lovingly.</em></h1>
+      <p class="lede serif">Upload your Goodreads export. Get your most-read month, your tropes, your reading personality, and five picks for next year. Takes about four minutes.</p>
+      <div class="stickers">
+        <span class="sticker" style="--r:-4deg;--sbg:var(--acid)">No account</span>
+        <span class="sticker" style="--r:3deg;--sbg:var(--pink)">Stays in your browser</span>
+        <span class="sticker" style="--r:-2deg;--sbg:var(--tang)">Free, obviously</span>
+      </div>
+
+      <details class="howto" id="howto" open>
+      <summary>How to get your file <span>· 4 steps</span></summary>
+      <ol class="steps" aria-label="How to download your Goodreads data">
+        <li style="--sc:var(--pink)"><b>1</b><div><h2>Open Goodreads on a computer.</h2><p>Log in at goodreads.com in a browser. The export lives on the website, not in the app. A phone browser works too, it's just fiddly.</p></div></li>
+        <li style="--sc:var(--acid)"><b>2</b><div><h2>Go to <mark class="hl">My Books</mark>.</h2><p>Top menu, then <i>My Books</i>. On the left, under <i>Tools</i>, click <i>Import and export</i>. Or skip the hunting and <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener noreferrer">go straight to the page</a>.</p></div></li>
+        <li style="--sc:var(--tang)"><b>3</b><div><h2>Hit <mark class="hl">Export Library</mark>.</h2><p>Big button at the top. Goodreads takes a minute to build the file. Refresh if nothing shows up.</p></div></li>
+        <li style="--sc:var(--violet);--sfg:var(--cream)"><b>4</b><div><h2>Download the CSV.</h2><p>A link appears under the button, something like <i>Your export from…</i>. Click it. You'll get <code>goodreads_library_export.csv</code>.</p></div></li>
+        <li style="--sc:var(--pink)"><b>5</b><div><h2>Import it <mark class="hl">right here</mark>.</h2><p>Drop the file in the purple box <span class="wide">on the right</span><span class="narrow">just above</span>, or click the box to pick it. That's it. Your story starts when it loads.</p></div></li>
+      </ol>
+      <p class="hand deal" style="--r:-2deg">no CSV, no receipts. that's the whole deal.</p>
+      </details>
+    </section>
+
+    <aside class="start-drop">
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your Goodreads CSV file">
+        <div class="drop-spines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="drop-title"><span class="d-only">DROP YOUR<br>CSV HERE</span><span class="m-only">TAP TO PICK<br>YOUR CSV</span></p>
+        <p class="drop-sub serif"><span class="d-only">or click to pick the file</span><span class="m-only">from Files or Downloads</span></p>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+        <p id="err" class="err" role="alert" hidden></p>
+      </div>
+      <div class="samples" id="samples"><p class="kicker">No export handy? Meet a reader.</p><div class="sample-grid" id="sample-grid"></div></div>
+      <label class="check"><input id="covers" type="checkbox" checked><span>Show real covers. This looks up your books on Open Library (by ISBN, or by title and author), so those lookups leave your browser. Untick to use plain placeholder covers instead.</span></label>
+      <p class="privacy"><b>Your file never gets uploaded.</b> It's read right here in your browser tab and forgotten when you close it. No account, no database, no tracking.</p>
+    </aside>
+  </main>
+  <div class="ticker" aria-hidden="true"><span>READ MORE • JUDGE LESS • KEEP THE RECEIPTS • READ MORE • JUDGE LESS • KEEP THE RECEIPTS • READ MORE • JUDGE LESS • KEEP THE RECEIPTS • </span></div>
+</div>
+
+<!-- THE STORY -->
+<div id="story" class="story" hidden data-ui="dark">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="story-top">
+    <span class="brand-wrap"><span class="brand small">READ <span>RECEIPTS</span></span><span id="yearchip" class="yr-chip" aria-label="Reading year"></span></span>
+    <span class="top-actions"><button id="savecur" class="link" type="button">save image</button><button id="restart" class="link" type="button">start over</button></span>
+  </div>
+  <div id="screens" class="screens"></div>
+  <button id="prev" class="nav prev" type="button" aria-label="Previous page">←</button>
+  <button id="next" class="nav next" type="button" aria-label="Next page">→</button>
+  <div class="fold" aria-hidden="true"></div>
+</div>
+
+<div id="loading" class="loading t-violet" hidden aria-live="polite">
+  <div class="load-in"><p class="huge" id="loadtext">Counting<br>your books…</p>
+    <div class="loadbar" role="progressbar" aria-label="Loading your reading year"><i id="loadbar"></i></div></div>
+</div>
+
+<script src="data/catalog.js"></script>
+<script src="data/covers.js"></script>
+<script src="js/tags.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
