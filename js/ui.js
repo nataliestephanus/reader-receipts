@@ -670,6 +670,15 @@
     const spots = [].concat(spec.covers || [], spec.type === "summary" ? coverPicks(s) : []);
     spots.forEach(addNeed);
     await Promise.all(need.map(async ([b, src]) => { imgs[b.key + "|"] = await loadImg(src); }));
+    let art = null;
+    if (spec.type === "summary") {
+      // 1) an illustration file in assets/personas/<slug>.png|webp, 2) the built-in vector icon, 3) nothing
+      const slug = s.personality.name.replace(/^The /i, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      for (const ext of ["png", "webp"]) { art = await loadImg(`assets/personas/${slug}.${ext}`); if (art) break; }
+      if (!art && window.PERSONA_ART && window.PERSONA_ART[s.personality.name]) {
+        art = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.PERSONA_ART[s.personality.name]); });
+      }
+    }
     const hasImg = (b) => { const im = b && imgs[b.key + "|"]; return !!(im && im.naturalWidth); };
     const drawCover = (b, x, y, w, rot) => {
       if (!hasImg(b)) return; // no real cover: leave it out rather than draw a stand-in
@@ -700,7 +709,7 @@
     g.fillStyle = HEX.ink; font(900, 56); g.textAlign = "center"; g.fillText(String(s.year), 75, 56); g.textAlign = "left"; g.restore();
 
     let y = 290;
-    if (spec.type === "summary") return drawSummary(g, c, { s, FG, AC, BG, font, serif, fitSize, drawCover, wrapText, coverPicks, hasImg });
+    if (spec.type === "summary") return drawSummary(g, c, { s, FG, AC, BG, font, serif, fitSize, drawCover, wrapText, coverPicks, hasImg, art });
     // kicker
     g.fillStyle = id === "persona" ? HEX.ink : AC; font(800, 36, "Archivo, sans-serif", "", false); g.fillText(spec.kicker.toUpperCase().split("").join(String.fromCharCode(8202)), 72, y); y += 40;
     // big number / word
@@ -758,17 +767,19 @@
   const coverPicks = (s) => (s.fives.length >= 5 ? s.fives : s.read).slice(0, 5);
 
   function drawSummary(g, c, h) {
-    const { s, FG, AC, font, serif, fitSize, drawCover, wrapText, hasImg } = h;
+    const { s, FG, AC, font, serif, fitSize, drawCover, wrapText, hasImg, art } = h;
     let y = 230;
     // persona sticker + headline
     g.save(); g.translate(72, y + 4); g.rotate(-0.03); g.fillStyle = HEX.ink; g.fillRect(6, 6, 560, 64); g.fillStyle = HEX.pink; g.fillRect(0, 0, 560, 64); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(0, 0, 560, 64); g.fillStyle = HEX.ink; font(900, 34, "Archivo, sans-serif", "", false); g.fillText("MY READING PERSONALITY", 24, 44); g.restore(); y += 40;
     font(900, 150); const nm = s.personality.name.toUpperCase(); const sz = fitSize(nm, 150, 936); font(900, sz); g.fillStyle = AC; g.fillText(nm, 72, y + 70 + sz * 0.95); y += 80 + sz; if (s.personality.tag) { serif(50); g.fillStyle = FG; g.fillText(s.personality.tag, 76, y + 44); y += 64; }
-    // covers row
-    const picks = coverPicks(s).filter(hasImg), cw = 172, gap = 16, tot = picks.length * cw + (picks.length - 1) * gap, x0 = 72 + (936 - tot) / 2;
-    if (picks.length) { picks.forEach((b, i) => drawCover(b, x0 + i * (cw + gap), y + 20 + (i % 2) * 16, cw, (i % 2 ? 1 : -1) * 3)); y += 40 + cw * 1.5 + 110; }
+    // personality graphic (replaces the cover row on the saved image)
+    const picks = art ? [] : coverPicks(s).filter(hasImg), cw = 172, gap = 16, tot = picks.length * cw + (picks.length - 1) * gap, x0 = 72 + (936 - tot) / 2;
+    const [colA, colB] = sumView(s, state.view || sumDefault(s));
+    const colH = (rows) => rows.reduce((acc, [l]) => { const words = l.toUpperCase().split(" "); const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); let n = 1, cur = ""; words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { n++; cur = w; } else cur = t; }); return acc + (n > 1 ? 150 : 98); }, 0);
+    if (art) { const need = 20 + Math.max(colH(colA[1]), colH(colB[1])) + 50 + (2 * (210 + 22) + 40) + 90; const as = Math.max(170, Math.min(art.naturalWidth / art.naturalHeight > 1.25 ? 400 : 340, 2200 - y - 80 - need)); const ar = (art.naturalWidth || 1) / (art.naturalHeight || 1), wide = ar > 1.25, bw = wide ? 936 : as, bh = Math.min(as, bw / ar), dw = Math.min(bw, bh * ar), dh = dw / ar; g.save(); g.translate(540, y + 30 + dh / 2); if (!wide) g.rotate(-0.03); g.drawImage(art, -dw / 2, -dh / 2, dw, dh); g.restore(); y += 30 + dh + 50; }
+    else if (picks.length) { picks.forEach((b, i) => drawCover(b, x0 + i * (cw + gap), y + 20 + (i % 2) * 16, cw, (i % 2 ? 1 : -1) * 3)); y += 40 + cw * 1.5 + 110; }
     else y += 170;
     // two columns
-    const [colA, colB] = sumView(s, state.view || sumDefault(s));
     const col = (title, rows, x) => { g.fillStyle = AC; font(800, 30, "Archivo, sans-serif", "", false); g.fillText(title.toUpperCase(), x, y); let yy = y + 20;
       rows.forEach(([l, r], i) => { const words = l.toUpperCase().split(" "), lines = []; let cur = ""; const lw = Math.max(...words.map((w0) => fitSize(w0, 50, 330))); font(900, Math.max(lw, 28)); g.fillStyle = FG;
         words.forEach((w) => { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > 330 && cur) { lines.push(cur); cur = w; } else cur = t; }); lines.push(cur);
@@ -776,14 +787,14 @@
         if (r) { font(700, 40, "Caveat, cursive", "", false); g.fillStyle = AC; g.textAlign = "right"; g.fillText(r, x + 430, yy + 56); g.textAlign = "left"; }
         yy += lines.length > 1 ? 150 : 98; }); return yy; };
     const ya = col(colA[0], colA[1], 72), yg = col(colB[0], colB[1], 580);
-    y = Math.max(ya, yg) + (picks.length ? 50 : 110);
+    y = Math.max(ya, yg) + (picks.length || art ? 50 : 110);
     // stat tiles (2 x 3)
     const tiles = [["books read", String(s.n)], ["pages", fmt(s.pagesTotal)], ["avg rating", s.ratingAvg ? s.ratingAvg.toFixed(2) + "★" : "—"], ["top genre", s.topGenre ? s.topGenre.name : "—"], ["peak month", `${MONTHS[s.topMonth]} (${s.maxMonth})`], [s.tropes[0] ? "top trope" : "hours read", s.tropes[0] ? s.tropes[0].name : fmt(s.hours)]];
     const tw = 300, th = 210, tg = 22;
     tiles.forEach(([lab, val], i) => { const x = 72 + (i % 3) * (tw + tg), yy = y + Math.floor(i / 3) * (th + tg); const col2 = [HEX.acid, HEX.pink, HEX.cream, HEX.tang, HEX.cream, HEX.acid][i];
       g.fillStyle = HEX.ink; g.fillRect(x + 8, yy + 8, tw, th); g.fillStyle = col2; g.fillRect(x, yy, tw, th); g.strokeStyle = HEX.ink; g.lineWidth = 5; g.strokeRect(x, yy, tw, th);
       g.fillStyle = HEX.ink; font(900, 80); const sz2 = fitSize(String(val).toUpperCase(), 84, tw - 40); font(900, sz2); g.fillText(String(val).toUpperCase(), x + 20, yy + 110); font(800, 26, "Archivo, sans-serif", "", false); g.fillText(lab.toUpperCase(), x + 20, yy + 170); });
-    y += 2 * (th + tg) + (picks.length ? 40 : 100);
+    y += 2 * (th + tg) + (picks.length || art ? 40 : 100);
     // reco line
     if (state.recs && state.recs.length) {
       g.fillStyle = AC; font(800, 30, "Archivo, sans-serif", "", false); g.fillText(`UP NEXT FOR ${s.year + 1}`, 72, y + 20);
