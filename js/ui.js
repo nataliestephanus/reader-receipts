@@ -878,9 +878,27 @@
 
   // Safety net: if a screen's content is taller than the window (short phones, small browser windows),
   // shrink it to fit instead of letting the bottom get cut off. Scrolling screens (recs) are left alone.
-  function fitScreens() {
+  // Never break a word across lines: shrink a heading until its longest word fits on one line.
+  let measurer;
+  function fitWords(root) {
+    if (!measurer) { measurer = document.createElement("span"); measurer.setAttribute("aria-hidden", "true"); measurer.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none"; document.body.appendChild(measurer); }
+    root.querySelectorAll("h1, h2, .huge, .big").forEach((el) => {
+      if (el.dataset.fs0 === undefined) el.dataset.fs0 = el.style.fontSize || "";
+      el.style.fontSize = el.dataset.fs0;
+      const avail = el.clientWidth; if (!avail) return;
+      const cs = getComputedStyle(el), words = el.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      measurer.style.fontFamily = cs.fontFamily; measurer.style.fontWeight = cs.fontWeight; measurer.style.fontStyle = cs.fontStyle; measurer.style.fontSize = cs.fontSize; measurer.style.fontStretch = cs.fontStretch; measurer.style.letterSpacing = cs.letterSpacing; measurer.style.textTransform = cs.textTransform; measurer.style.fontVariationSettings = cs.fontVariationSettings;
+      let widest = 0;
+      for (const w of words) { measurer.textContent = w; widest = Math.max(widest, measurer.getBoundingClientRect().width); }
+      if (widest > avail) el.style.fontSize = (parseFloat(cs.fontSize) * (avail / widest) * 0.97).toFixed(2) + "px";
+    });
+  }
+
+  var fitScreens = function fitScreens() {
     document.querySelectorAll("#screens .screen:not(.scroll) > .inner").forEach((inner) => {
       inner.style.zoom = ""; inner.style.paddingTop = "";
+      fitWords(inner);
       let z = 1;
       for (let i = 0; i < 6 && inner.scrollHeight > inner.clientHeight + 1 && z > 0.5; i++) {
         z = Math.max(0.5, z * (inner.clientHeight / inner.scrollHeight) * 0.97);
@@ -890,6 +908,8 @@
       }
     });
   }
+  const fitScrollScreens = () => document.querySelectorAll("#screens .screen.scroll > .inner").forEach(fitWords);
+  const _fit = fitScreens; fitScreens = function () { _fit(); fitScrollScreens(); };
   let fitT; window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitScreens, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitScreens());
 
