@@ -568,3 +568,4 @@ mark.hl { background: linear-gradient(transparent 10%, var(--a, var(--acid)) 10%
 .brand .er{font-style:italic;color:var(--pink)}
 .brand .er b{font:inherit;margin-right:-.07em}
 .brand.small .er{color:inherit}
+.brand span,.brand.small span{color:inherit;opacity:1}
